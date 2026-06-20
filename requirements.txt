@@ -1,0 +1,38 @@
+# --- Web / API ---
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# --- PDF parsing & image extraction ---
+PyMuPDF>=1.24.0           # fitz - text + image extraction
+Pillow>=10.3.0
+
+# --- OCR fallback ---
+pytesseract>=0.3.10
+
+# --- Data validation ---
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# --- LLM orchestration (LangChain) ---
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0       # OpenAI (GPT) provider
+langchain-anthropic>=0.2.0    # Anthropic (Claude) provider
+jsonschema>=4.22.0            # validate structured LLM output
+
+# --- Templating & report rendering ---
+Jinja2>=3.1.4
+playwright>=1.45.0        # HTML -> PDF via Chromium
+python-docx>=1.1.2        # optional DOCX renderer
+
+# --- Logging ---
+loguru>=0.7.2
+
+# --- Utilities ---
+python-dotenv>=1.0.1
+
+# --- Testing ---
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0             # FastAPI TestClient transport

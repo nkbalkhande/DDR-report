@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ report.title }}</title>
+  <style>{{ styles }}</style>
+</head>
+<body>
+  <header>
+    <h1>{{ report.title }}</h1>
+    <div class="meta">Generated: {{ report.generated_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+    {% if report.source_documents %}
+    <div class="meta">Sources: {{ report.source_documents | join(', ') }}</div>
+    {% endif %}
+  </header>
+
+  <!-- 1. Property Issue Summary -->
+  <section>
+    <h2>1. Property Issue Summary</h2>
+    <div class="summary">{{ report.property_issue_summary }}</div>
+  </section>
+
+  <!-- 2. Area-wise Observations -->
+  <section>
+    <h2>2. Area-wise Observations</h2>
+    {% for obs in report.area_observations %}
+    <div class="area-block">
+      <div class="area-header">
+        <h3>{{ obs.area }}</h3>
+        <span class="badge {{ obs.severity.value }}">{{ obs.severity.value }}</span>
+      </div>
+
+      <div class="field">
+        <span class="label">Observation:</span> {{ obs.observation }}
+      </div>
+      <div class="field">
+        <span class="label">Probable Root Cause:</span> {{ obs.root_cause }}
+      </div>
+      <div class="field">
+        <span class="label">Severity Reasoning:</span> {{ obs.severity_reason }}
+      </div>
+      <div class="field">
+        <span class="label">Recommended Action:</span> {{ obs.recommendation }}
+      </div>
+
+      {% if obs.conflicts %}
+      {% for conflict in obs.conflicts %}
+      <div class="conflict">
+        <span class="label">Conflict Detected:</span> {{ conflict }}
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <div class="images">
+        {% if obs.images %}
+          {% for img in obs.images %}
+          <div class="image-card">
+            <div class="image-type">{{ img.image_type }}</div>
+            {% set uri = img.image_path | data_uri %}
+            {% if uri %}
+              <img src="{{ uri }}" alt="{{ img.image_type }} image for {{ obs.area }}" />
+            {% else %}
+              <div class="image-missing">Image Not Available</div>
+            {% endif %}
+            {% if img.caption %}<div class="caption">{{ img.caption }}</div>{% endif %}
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="image-missing">Image Not Available</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- 6. Additional Notes -->
+  <section>
+    <h2>3. Additional Notes</h2>
+    <div class="notes">
+      {% if report.additional_notes %}{{ report.additional_notes }}{% else %}
+      <span class="not-available">No additional notes.</span>{% endif %}
+    </div>
+  </section>
+
+  <!-- 7. Missing or Unclear Information -->
+  <section>
+    <h2>4. Missing or Unclear Information</h2>
+    {% if report.missing_information %}
+    <ul class="missing-list">
+      {% for item in report.missing_information %}
+      <li><span class="label">{{ item.field }}:</span>
+        <span class="not-available">{{ item.note }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="missing-list"><span class="not-available">None reported.</span></div>
+    {% endif %}
+  </section>
+</body>
+</html>

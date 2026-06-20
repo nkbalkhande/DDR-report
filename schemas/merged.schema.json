@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CanonicalAreaModel",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["areas"],
+  "properties": {
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "inspection_observations": { "type": "array" },
+          "thermal_findings": { "type": "array" },
+          "images": { "type": "array" },
+          "source_pages": {
+            "type": "array",
+            "items": { "type": "integer" }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "unassigned_observations": { "type": "array" },
+    "unassigned_thermal": { "type": "array" },
+    "missing_information": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

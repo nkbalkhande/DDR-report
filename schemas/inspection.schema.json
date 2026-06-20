@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InspectionObservations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["area", "issue", "page"],
+    "properties": {
+      "area": { "type": "string" },
+      "issue": { "type": "string" },
+      "page": { "type": "integer", "minimum": 1 },
+      "negation": { "type": "boolean" }
+    }
+  }
+}
